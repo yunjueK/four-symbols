@@ -3,82 +3,367 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#131d18">
+  <meta name="theme-color" content="#101624">
+  <meta name="color-scheme" content="dark">
   <meta name="description" content="《四象同调》正式版。从学习与热身到传送、解色挑战。">
   <title>四象同调 · 正式版</title>
   <style>
-    :root{color-scheme:dark;--bg:#131d18;--panel:#202e25;--line:#4a6354;--ink:#f5f1e3;--muted:#c2d0c3;--gold:#f5d88f;--mint:#a0deca;font-family:Inter,"Microsoft YaHei","PingFang SC",system-ui,sans-serif}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% -5%,#314438,transparent 46%),var(--bg);color:var(--ink)}
-    .shell{max-width:1110px;margin:auto;padding:0 clamp(15px,4vw,39px) 36px}
-    .top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:57px;border-bottom:1px solid var(--line);font-size:13px}
-    .identity{display:flex;align-items:center;gap:9px;font-weight:800}.mark{display:grid;grid-template-columns:repeat(2,7px);gap:2px;transform:rotate(-9deg)}
-    .mark i{width:7px;height:7px;background:var(--mint);border-radius:1px}.mark i:nth-child(2){background:#d4b6f1}.mark i:nth-child(3){background:#ee9c7e}.mark i:nth-child(4){background:var(--gold)}
-    .top nav{display:flex;gap:clamp(8px,2vw,21px);flex-wrap:wrap}.top a,.asset a{color:var(--gold);text-underline-offset:3px}a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
-    h1{margin:0;font-size:clamp(39px,8vw,78px);line-height:1;font-weight:880;letter-spacing:.01em}.intro{padding:clamp(25px,5vw,53px) 0 clamp(20px,3vw,32px)}
-    .intro p{margin:12px 0 0;font-size:14px;color:var(--muted)}
-    .charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.asset{min-width:0;padding:clamp(8px,1.8vw,16px);border:1px solid var(--line);border-radius:11px;background:var(--panel);scroll-margin-top:10px}
-    .asset-header{display:flex;align-items:baseline;justify-content:space-between;gap:9px;flex-wrap:wrap;margin:0 0 8px}.asset h2{margin:0;font-size:clamp(17px,2.6vw,23px);line-height:1.25}.asset-header a{font-size:12px;white-space:nowrap}
-    .asset img{display:block;width:100%;height:auto;border:1px solid #526d5a;border-radius:5px;background:var(--bg)}.caption{margin:8px 0 0;color:var(--muted);font-size:12px;line-height:1.5}
-    @media(max-width:650px){.charts{grid-template-columns:minmax(0,1fr)}.top{font-size:12px}.intro{padding-top:25px}}
-    [hidden]{display:none!important}.intro h1{font-size:clamp(35px,6vw,57px)}.intro{padding-block:clamp(19px,3.5vw,35px) 17px}
-    .lesson-list,.lesson-layout,.lesson-end{display:grid;gap:8px}.lesson-list{grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 12px}.lesson-layout{grid-template-columns:minmax(0,1fr) minmax(220px,280px);align-items:start;gap:12px}.lesson-end{justify-items:start}
-    button{font:inherit;cursor:pointer;color:var(--ink);background:#2c4034;border:1px solid #607c69;border-radius:5px}button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}button:disabled{opacity:.45;cursor:default}button:hover:not(:disabled){background:#3c5445}
-    .lesson-list button{text-align:left;padding:7px 8px;min-width:0;font-size:13px;font-weight:700;line-height:1.3}.lesson-list small{display:block;color:var(--muted);font-size:11px;font-weight:500;margin-top:4px}.lesson-list [aria-current="step"]{border-color:var(--gold);background:#49432d}.lesson-list .check{color:var(--mint)}
-    .game,.lesson-info{padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}.lesson-info{padding:13px}.lesson-info h2{margin:0;font-size:23px}.lesson-info p{margin:8px 0;color:var(--muted);font-size:13px;line-height:1.6}.lesson-info .prompt{color:var(--ink);font-size:14px}.lesson-info .feedback{min-height:2.8em;border-left:2px solid var(--gold);padding-left:8px}.lesson-info details{border-top:1px solid var(--line);padding:8px 0;font-size:13px}.lesson-info summary{cursor:pointer;color:var(--gold)}.lesson-info button,.board-tools button{padding:6px 9px;font-size:13px}.lesson-end{padding-top:6px;border-top:1px solid var(--line)}.lesson-end button{background:#475c37;border-color:#8ea56a}
-    .board-shell{display:grid;grid-template-columns:var(--control) 1fr 1fr var(--control);grid-template-rows:var(--control) 1fr 1fr var(--control);gap:4px;--control:clamp(27px,5.5vw,39px);max-width:535px;margin:auto}.board{grid-area:2/2/4/4;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:repeat(9,minmax(0,1fr));width:100%;aspect-ratio:1;overflow:hidden;background:#142019;padding:2px;gap:1px;border:1px solid #63806a}.cell{display:grid;place-items:center;position:relative;min-width:0;min-height:0;background:#314438;color:var(--color,#dde5d9);font-weight:850;font-size:clamp(9px,2.4vw,18px)}.cell.wall{background:repeating-linear-gradient(135deg,#202722 0 4px,#374037 4px 6px)}.cell.gate{border:1px solid var(--color);font-size:clamp(8px,1.8vw,14px)}.cell.target::before{content:"";position:absolute;inset:13%;border:1px dashed var(--color);border-radius:3px}.cell.mixer{background:#4a3651;color:#f4daf4;font-size:clamp(8px,1.8vw,14px)}.cell.locked::before{border-color:var(--chip-ink);border-style:solid;opacity:.5}.cell.selected:not(.wall){outline:1px solid #829c7d;outline-offset:-1px}.token{position:absolute;inset:13%;display:grid;place-items:center;line-height:1;background:var(--color);color:var(--chip-ink);border-radius:4px;border:1px solid #fffc;box-shadow:0 1px 1px #141c17;font-weight:900}.token.stored{outline:1px dashed #fff;outline-offset:1px}
-    .board-arrow{padding:0;font-size:clamp(10px,2.2vw,15px);font-weight:850;white-space:nowrap}.board-arrow.guide{color:#201c11;background:var(--gold);border-color:var(--gold)}.board-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;margin:8px auto 0;max-width:535px}.game-progress{font-size:13px;color:var(--muted)}.game-progress strong{color:var(--ink)}.controls-label{display:flex;gap:5px;flex-wrap:wrap}.rules{margin-top:16px}.rules>summary{cursor:pointer;color:var(--gold);font-weight:750;margin-bottom:8px}.charts img{max-height:600px;object-fit:contain}
-    @media(max-width:720px){.lesson-layout{grid-template-columns:minmax(0,1fr)}.lesson-info{grid-row:1}.lesson-info h2{font-size:19px}.lesson-info p{margin-top:5px}.lesson-info .feedback{min-height:0}}
-    @media(max-width:420px){.lesson-list{grid-template-columns:repeat(2,minmax(0,1fr))}.top{min-height:48px}.board-shell{gap:3px}.game{padding:6px}}
-    :root{--bg:#141827;--panel:#20263a;--line:#3b4563;--ink:#f1f3fd;--muted:#c0c8de;--gold:#ffe1a0;--mint:#99efe0}body{background:radial-gradient(ellipse at 18% -8%,#303b60,transparent 50%),var(--bg)}
-    .top{flex-wrap:wrap;padding-block:7px}.top nav{align-items:center}.sound{padding:4px 7px;font-size:12px}.game{background:#1b2032}.lesson-info .feedback{border-left-color:#949ffc}button{background:#2b3653;border-color:#596a99}button:hover:not(:disabled){background:#3f4d74}.lesson-list [aria-current="step"]{background:#343b59;border-color:#aaaaff}
-    .board-shell{grid-template-columns:var(--control) repeat(2,minmax(0,1fr)) var(--control);grid-template-rows:var(--control) auto var(--control);gap:6px;--control:clamp(35px,6vw,44px);max-width:700px}.board-shell.single{grid-template-columns:var(--control) minmax(0,1fr) var(--control);max-width:420px}.board-frame{grid-area:2/2/3/4;position:relative;min-width:0;aspect-ratio:var(--cols) / var(--rows);border:1px solid #556387;border-radius:9px;box-shadow:0 5px 14px #080b1670,inset 0 0 15px #080b1645}.single .board-frame{grid-area:2/2/3/3}.board,.effect-layer{position:absolute;inset:0}.board{grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-template-rows:repeat(var(--rows),minmax(0,1fr));aspect-ratio:auto;height:100%;background:#141b2e;border:0;border-radius:8px;gap:2px;padding:4px}.single .board{touch-action:none}.effect-layer{pointer-events:none;z-index:2}
-    .cell{background:#303b56;border-radius:4px;color:var(--color,#e1e9ff)}.cell:nth-child(even):where(:not(.locked,.wall,.gate,.mixer)){background:#29344e}.cell.selected:not(.wall){outline:1px solid #6c80b3;outline-offset:-1px}.cell.wall{background:repeating-linear-gradient(135deg,#1b2032 0 5px,#262f47 5px 8px)}.cell.gate{background:#172139;box-shadow:inset 0 0 9px var(--color)}.cell.mixer{background:#3d3457;color:#f8d7ff;box-shadow:inset 0 0 0 1px #b78ae0}.cell.target::before{border-width:2px}.cell.locked{background-color:var(--color);background-image:repeating-linear-gradient(135deg,transparent 0 5px,#17251a32 5px 8px);color:var(--chip-ink);box-shadow:inset 0 0 0 2px #fff5}
-    .token,.effect-token{display:grid;place-items:center;color:var(--chip-ink);font-size:clamp(10px,2.7vw,21px);font-weight:900;background:var(--color);background:linear-gradient(145deg,color-mix(in srgb,var(--color) 77%,white),var(--color) 75%);border:1px solid #fff9;border-radius:22%;box-shadow:inset 0 -3px 0 #1822443b,0 2px 5px #0b142660}.effect{position:absolute;will-change:transform,opacity}.effect-ring{border:2px solid var(--color);border-radius:27%;box-shadow:0 0 13px var(--color)}.effect-spark{background:var(--color);border-radius:50%;box-shadow:0 0 6px var(--color)}.key-help{font-size:12px;color:var(--muted);text-align:center;margin:6px 0 0}
-    .cell.target[data-target-color="black"]{color:var(--chip-ink)}
-    .cell.target[data-target-color="black"]::before{border-color:#e4e1d3}
-    .cell.locked[data-target-color="black"]::before{opacity:.85}
-    .manual-frame{display:block;border:0;border-radius:7px;width:100%;height:min(68vh,620px);background:#141c18}
-    .chapter-heading{font-size:14px;color:var(--muted);margin:0 0 7px}.warmup-list{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:15px}
-    .board-shell.full{grid-template-rows:var(--control) repeat(2,minmax(0,1fr)) var(--control);max-width:515px}.full .board-frame{grid-area:2/2/4/4}
-    @media(max-width:420px){.warmup-list{grid-template-columns:repeat(3,minmax(0,1fr))}.warmup-list button{padding-inline:5px}}
-    .cell.portal,.cell.portal-exit,.cell.splitter,.cell.split-output{background:#252345;color:#e8defe;font-size:clamp(8px,1.6vw,13px)}
-    .cell.portal{border:2px solid #8ccfff;border-radius:50%;box-shadow:inset 0 0 12px #69bbfa60}.cell.portal-exit{border:1px dashed #8ccfff;color:#bde3ff}
-    .cell.splitter{border:2px solid #dfb5ff;background:#49366b;box-shadow:inset 0 0 8px #cc92ff50}.cell.split-output{border:1px dashed #dfb5ff;color:#e8cef9}
-    .cell small{position:absolute;right:1px;top:0;z-index:1;font-size:clamp(7px,1.1vw,10px);line-height:1.15;color:#fff;background:#18152a;border-radius:2px;padding:0 1px}
-    .cell.portal.sealed{border:1px solid #77829a;border-radius:4px;background:repeating-linear-gradient(135deg,#21283b 0 5px,#343d54 5px 8px);box-shadow:none;color:#d5d9e6}
-    .cell .portal-count{top:1px;right:1px;min-width:1.3em;padding:0 2px;text-align:center;font-size:clamp(8px,1.3vw,12px);color:#172639;background:#ade0ff;border-radius:3px;font-variant-numeric:tabular-nums}
-    .cell.sealed .portal-count{background:#adb6c9}
-    .cell.portal.bidirectional:not(.sealed){border-color:#98eacb;border-radius:8px;background:#203c44}
-    .cell.bidirectional .portal-marker{top:auto;bottom:1px;left:1px;right:auto;color:#aeefda}
-    .token.formula,.effect-token.formula,.cell.target.formula{font-size:clamp(8px,1.8vw,15px);letter-spacing:-.04em}
-    .cell.gate.formula{font-size:clamp(7px,1.4vw,12px);white-space:nowrap}
+    :root {
+      color-scheme: only dark;
+      --bg: #101624;
+      --panel: #172133;
+      --surface: #202d42;
+      --line: #36475f;
+      --ink: #f2f6fe;
+      --muted: #afbed3;
+      --aqua: #8ce6d5;
+      --amber: #ffda99;
+      font-family: Inter, "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 50% 0, #1a2a42 0, transparent 620px), var(--bg);
+      color: var(--ink);
+    }
+    h1, h2, h3, p { margin: 0; }
+    a { color: var(--aqua); text-underline-offset: 4px; }
+    button {
+      font: inherit;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    :where(button, a, summary):focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+    button:disabled { cursor: default; color: #8291a7; }
+    @media (hover: hover) {
+      button:hover:not(:disabled) { border-color: #7090ac; }
+      a:hover { color: var(--amber); }
+    }
+
+    .shell { max-width: 1080px; margin: auto; padding: 0 clamp(18px, 4vw, 44px) 36px; }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      min-height: 68px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 23px;
+    }
+    .identity { display: flex; align-items: center; gap: 11px; font-size: clamp(24px, 4.5vw, 31px); line-height: 1.15; }
+    .mark { display: grid; grid-template-columns: repeat(2, 8px); gap: 3px; transform: rotate(-8deg); }
+    .mark i { width: 8px; height: 8px; border-radius: 2px; background: #88decc; }
+    .mark i:nth-child(2) { background: #d0adff; }
+    .mark i:nth-child(3) { background: #ff8c95; }
+    .mark i:nth-child(4) { background: #ffe187; }
+    .sound, .level-link { min-height: 44px; padding: 0 12px; display: inline-flex; gap: 6px; align-items: center; font-size: 13px; }
+    .settings { display: flex; flex-wrap: wrap; justify-content: end; gap: 5px; }
+    .settings button { padding-inline: 8px; white-space: nowrap; }
+
+    .lesson-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(250px, 310px); gap: 13px 20px; align-items: start; }
+    .level-heading { grid-column: 1 / -1; display: flex; gap: 12px; justify-content: space-between; align-items: end; }
+    .level-heading h2 { font-size: clamp(24px, 5.6vw, 36px); line-height: 1.2; }
+    #level-chapter { margin-bottom: 5px; color: var(--aqua); font-size: 13px; font-weight: 700; }
+    .level-link { text-decoration: none; padding: 0 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); white-space: nowrap; }
+    .game, .lesson-info, .level-picker, .asset {
+      min-width: 0;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--panel);
+    }
+    .lesson-info { padding: 17px; }
+    .lesson-info h3 { font-size: 16px; color: var(--aqua); }
+    .lesson-info p { margin-top: 8px; font-size: 13px; line-height: 1.65; color: var(--muted); }
+    .lesson-info p.prompt { color: var(--ink); font-size: 14px; }
+    .lesson-info details, .lesson-end { margin-top: 12px; border-top: 1px solid var(--line); }
+    summary { cursor: pointer; color: var(--amber); }
+    .lesson-info summary { padding: 10px 0 3px; font-size: 14px; }
+    #hint-text { padding-left: 11px; border-left: 2px solid #976e3c; }
+    .solution-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
+      gap: 5px;
+      padding: 0;
+      margin: 9px 0 0;
+      list-style-position: inside;
+    }
+    .solution-steps li {
+      padding: 5px 3px;
+      border-radius: 5px;
+      background: var(--surface);
+      color: var(--ink);
+      text-align: center;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .solution-steps li::marker { color: var(--muted); font-size: 11px; }
+    .lesson-info .key-help { font-size: 12px; }
+    .lesson-end button { display: block; width: 100%; min-height: 44px; margin-top: 12px; background: #244b49; border-color: #65b9a9; font-weight: 750; }
+    .touch-help { display: none; }
+
+    .board-shell {
+      --control: 44px;
+      --grid-gap: 6px;
+      display: grid;
+      grid-template-columns: var(--control) repeat(2, minmax(0, 1fr)) var(--control);
+      grid-template-rows: var(--control) auto var(--control);
+      gap: var(--grid-gap);
+      max-width: 565px;
+      margin: auto;
+    }
+    .board-shell.single { grid-template-columns: var(--control) minmax(0, 1fr) var(--control); max-width: 416px; }
+    .board-shell.full { grid-template-rows: var(--control) repeat(2, minmax(0, 1fr)) var(--control); max-width: 565px; }
+    .board-frame {
+      grid-area: 2 / 2 / 3 / 4;
+      position: relative;
+      min-width: 0;
+      aspect-ratio: var(--cols) / var(--rows);
+      border: 1px solid #506982;
+      border-radius: 10px;
+      isolation: isolate;
+    }
+    .single .board-frame { grid-area: 2 / 2 / 3 / 3; }
+    .full .board-frame { grid-area: 2 / 2 / 4 / 4; }
+    .board, .effect-layer { position: absolute; inset: 0; }
+    .board {
+      display: grid;
+      grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+      grid-template-rows: repeat(var(--rows), minmax(0, 1fr));
+      overflow: hidden;
+      padding: 4px;
+      gap: 2px;
+      border-radius: 9px;
+      background: #0e1625;
+      user-select: none;
+    }
+    .single .board { touch-action: none; }
+    .effect-layer { pointer-events: none; z-index: 2; }
+    .board-arrow {
+      padding: 0;
+      font-size: clamp(12px, 3vw, 16px);
+      font-weight: 800;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .board-arrow.active { border-color: #749cac; background: #293e55; }
+    .board-arrow.queued { border-color: var(--amber); box-shadow: inset 0 0 0 1px var(--amber); }
+    .board-arrow.guide { background: var(--amber); color: #2c2014; border-color: var(--amber); }
+    .board-arrow:active:not(:disabled) { background: #365977; color: white; }
+    .board-tools {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin: 12px auto 0;
+      max-width: 565px;
+    }
+    .progress-area { display: grid; gap: 5px; min-width: 0; }
+    .game-progress { font-size: 13px; color: var(--ink); font-variant-numeric: tabular-nums; }
+    #board-progress { appearance: none; width: 100%; height: 4px; border: 0; border-radius: 4px; overflow: hidden; background: #34465b; }
+    #board-progress::-webkit-progress-bar { background: #34465b; }
+    #board-progress::-webkit-progress-value { background: var(--aqua); }
+    #board-progress::-moz-progress-bar { background: var(--aqua); }
+    .controls-label { display: flex; gap: 5px; flex-shrink: 0; }
+    .controls-label button { min-height: 44px; padding: 0 clamp(6px, 1.7vw, 12px); font-size: 13px; white-space: nowrap; }
+    .feedback {
+      max-width: 565px;
+      min-height: 24px;
+      margin: 8px auto 0;
+      padding: 3px 8px;
+      border-left: 2px solid #638896;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .feedback:empty { display: none; }
+    .queue-info, .best-result { color: var(--muted); font-size: 12px; }
+    .queue-info { max-width: 565px; margin: 6px auto 0; color: var(--amber); }
+    .queue-info:empty, .best-result:empty { display: none; }
+    .resume-note { margin: 7px 0 0; color: var(--aqua); font-size: 13px; }
+    .cell.blocked-cell::after {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      z-index: 2;
+      pointer-events: none;
+      border: 2px solid var(--amber);
+      border-radius: inherit;
+      animation: blocked-cell 1.6s ease-out forwards;
+    }
+    @keyframes blocked-cell {
+      0%, 60% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cell.blocked-cell::after { animation: none; }
+    }
+
+    .cell {
+      display: grid;
+      place-items: center;
+      position: relative;
+      min-width: 0;
+      min-height: 0;
+      background: #263449;
+      border-radius: 4px;
+      color: var(--color, #e1ebfa);
+      font-size: clamp(10px, 2.6vw, 18px);
+      font-weight: 800;
+    }
+    .cell:nth-child(even):where(:not(.locked, .wall, .gate, .mixer, .portal, .portal-exit, .splitter, .split-output)) { background: #2c3b52; }
+    .cell.selected:not(.wall, .target, .gate, .mixer, .portal, .portal-exit, .splitter, .split-output) { box-shadow: inset 0 0 0 1px #455c77; }
+    .cell.wall { background: repeating-linear-gradient(135deg, #111b2a 0 4px, #202d41 4px 6px); }
+    .cell.gate { background: #111b29; border: 1px solid var(--color); font-size: clamp(9px, 2.15vw, 14px); }
+    .cell.gate[data-color="black"] { color: #f4f3e8; border-color: #e4e1d3; }
+    .cell.target::before { content: ""; position: absolute; inset: 11%; border: 2px dashed var(--color); border-radius: 4px; }
+    .cell.target[data-target-color="black"] { color: var(--chip-ink); }
+    .cell.target[data-target-color="black"]::before { border-color: #e4e1d3; }
+    .cell.locked {
+      background-color: var(--color);
+      background-image: repeating-linear-gradient(135deg, transparent 0 5px, #17251a27 5px 8px);
+      color: var(--chip-ink);
+      box-shadow: inset 0 0 0 1px #ffffff6b;
+    }
+    .cell.locked::before { border-color: var(--chip-ink); border-style: solid; opacity: .7; }
+    .cell.mixer, .cell.splitter, .cell.split-output, .cell.portal, .cell.portal-exit { font-size: clamp(9px, 2.1vw, 14px); }
+    .cell.mixer { color: #f8dcff; background: #432d56; border: 1px solid #c18ee8; }
+    .cell.splitter { color: #f3e3ff; background: #49386a; border: 1px solid #cea2f0; }
+    .cell.split-output { color: #f3e3ff; background: #2b2347; border: 1px dashed #cea2f0; }
+    .cell.portal, .cell.portal-exit { color: #c5eaff; background: #1b3049; border: 1px dashed #94d7ff; }
+    .cell.portal { border-style: solid; border-radius: 50%; border-width: 2px; }
+    .cell.portal.bidirectional:not(.sealed) { border-color: #8ce6d5; border-radius: 6px; background: #1b3c45; color: #b8f7eb; }
+    .cell.portal.sealed { border: 1px solid #8997ad; border-radius: 4px; background: repeating-linear-gradient(135deg, #1c2637 0 5px, #354359 5px 8px); color: #e5eaf2; }
+    .cell small { position: absolute; right: 1px; top: 0; z-index: 1; padding: 0 2px; border-radius: 3px; color: #fff; background: #172436; font-size: clamp(8px, 1.5vw, 12px); line-height: 1.2; }
+    .cell .portal-count { min-width: 1.25em; text-align: center; color: #122638; background: #b8e7ff; font-variant-numeric: tabular-nums; }
+    .cell.sealed .portal-count { background: #d5dce7; }
+    .cell.bidirectional .portal-marker { top: auto; bottom: 0; left: 1px; right: auto; color: #d0f7ee; }
+    .token, .effect-token {
+      display: grid;
+      place-items: center;
+      line-height: 1;
+      background: var(--color);
+      color: var(--chip-ink);
+      border: 1px solid #ffffff73;
+      border-radius: 20%;
+      box-shadow: 0 1px 2px #080e19a0;
+      font-size: clamp(13px, 3vw, 23px);
+      font-weight: 900;
+    }
+    .token { position: absolute; inset: 10%; }
+    .token.stored { outline: 1px dashed #f2e4ff; outline-offset: 1px; }
+    .effect { position: absolute; will-change: transform, opacity; }
+    .effect-ring { border: 2px solid var(--color); border-radius: 27%; box-shadow: 0 0 12px var(--color); }
+    .effect-spark { background: var(--color); border-radius: 50%; }
+    .token.formula, .effect-token.formula, .cell.target.formula { font-size: clamp(9px, 2.15vw, 15px); letter-spacing: -.045em; }
+    .cell.gate.formula { font-size: clamp(8px, 2vw, 13px); white-space: nowrap; }
+
+    .level-picker { margin-top: 22px; scroll-margin-top: 12px; }
+    .level-picker h2 { margin-bottom: 11px; font-size: 19px; }
+    .chapter-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    .chapter-tabs button { min-height: 44px; padding: 0 4px; color: var(--muted); font-size: 14px; font-weight: 700; }
+    .chapter-tabs button[aria-pressed="true"] { color: var(--aqua); background: #1d3946; border-color: #639e9d; }
+    .lesson-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 10px; }
+    .lesson-list button { padding: 9px; text-align: left; min-width: 0; min-height: 58px; font-size: 14px; font-weight: 700; line-height: 1.35; }
+    .lesson-list small { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; font-weight: 500; }
+    .lesson-list [aria-current="step"] { color: var(--aqua); background: #213947; border-color: #8ce6d5; }
+    .lesson-list .check { color: var(--aqua); }
+    .lesson-list .record { color: var(--aqua); }
+    .lesson-list .record:empty { display: none; }
+    .references { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 16px 0 6px; }
+    .references a { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; }
+    .rules { border-top: 1px solid var(--line); }
+    .rules > summary { padding: 12px 0; font-size: 14px; }
+    .charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+    .asset { scroll-margin-top: 12px; }
+    .asset-header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .asset h2 { font-size: 16px; }
+    .asset a, .caption { font-size: 12px; }
+    .asset img { display: block; width: 100%; height: auto; max-height: 600px; object-fit: contain; border-radius: 5px; background: var(--bg); }
+    .caption { margin-top: 7px; color: var(--muted); line-height: 1.5; }
+    .manual-frame { display: block; border: 0; border-radius: 9px; width: 100%; height: min(68vh, 620px); background: #141c18; }
+
+    @media (max-width: 740px) {
+      .shell { padding-inline: 10px; }
+      .top { min-height: 54px; margin-bottom: 12px; }
+      .lesson-layout, .charts { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+      .game { padding: 6px; }
+      .lesson-info, .level-picker, .asset { padding: 12px; }
+      .board-shell { --grid-gap: 4px; --control: 44px; }
+      .board { padding: 3px; }
+      .lesson-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 365px) {
+      .shell { padding-inline: 6px; }
+      .game { padding: 4px; }
+      .board-shell { --grid-gap: 3px; }
+      .board { padding: 2px; gap: 1px; }
+      .cell.target::before { border-width: 1px; }
+    }
+    @media (pointer: coarse) {
+      .touch-help { display: inline; }
+      .keyboard-help { display: none; }
+    }
   </style>
 </head>
 <body>
 <main class="shell">
-  <header class="top"><div class="identity"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>四象同调 · 正式版</div><nav aria-label="页面索引"><a href="#play-rules">玩法规则</a><a href="#color-chart">色彩关系</a><a href="#operation-manual">操作手册</a><button class="sound" id="sound" type="button">音效</button></nav></header>
-  <section class="intro"><h1>四象同调</h1><p>从第一手定色，玩到跨象传送、解色和多步调色。</p></section>
-  <h2 class="chapter-heading">学习</h2>
-  <nav class="lesson-list" id="lesson-list" aria-label="学习关卡"></nav>
-  <h2 class="chapter-heading">热身</h2>
-  <nav class="lesson-list warmup-list" id="warmup-list" aria-label="热身关卡"></nav>
-  <h2 class="chapter-heading">挑战</h2>
-  <nav class="lesson-list warmup-list" id="challenge-list" aria-label="挑战关卡"></nav>
-  <h2 class="chapter-heading">进阶</h2>
-  <nav class="lesson-list warmup-list" id="advanced-list" aria-label="进阶关卡"></nav>
-  <div class="lesson-layout">
+  <header class="top">
+    <h1 class="identity"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>四象同调</h1>
+    <div class="settings">
+      <button class="sound" id="speed" type="button" aria-label="快速动画">动画：标准</button>
+      <button class="sound" id="sound" type="button">音效</button>
+    </div>
+  </header>
+  <div class="lesson-layout" id="play">
+    <header class="level-heading">
+      <div><p id="level-chapter"></p><h2 id="lesson-title" tabindex="-1"></h2><p class="resume-note" id="resume-note" hidden></p></div>
+      <a class="level-link" href="#level-picker">选关 <span aria-hidden="true">↓</span></a>
+    </header>
     <section class="game" aria-label="关卡棋盘">
       <div class="board-shell" id="board-shell"><div class="board-frame" id="board-frame"><div class="board" id="board" role="img" aria-label="棋盘"></div><div class="effect-layer" id="effect-layer" aria-hidden="true"></div></div></div>
-      <p class="key-help" id="key-help"></p>
-      <div class="board-tools"><span class="game-progress" id="game-progress"></span><div class="controls-label"><button type="button" id="undo">↶ 撤销</button><button type="button" id="restart">↻ 重开</button></div></div>
-    </section>
-    <section class="lesson-info" aria-labelledby="lesson-title">
-      <h2 id="lesson-title" tabindex="-1"></h2><p class="prompt" id="prompt"></p><p id="tip"></p>
+      <div class="board-tools">
+        <div class="progress-area"><span class="game-progress" id="game-progress"></span><progress id="board-progress" aria-label="定色进度"></progress><span class="best-result" id="best-result"></span></div>
+        <div class="controls-label"><button type="button" id="undo">↶ 撤销</button><button type="button" id="restart">↻ 重开</button></div>
+      </div>
+      <p class="queue-info" id="queue-info" role="status" aria-live="polite"></p>
       <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
-      <details id="hint"><summary>卡住了？看提示</summary><p id="hint-text"></p></details>
+    </section>
+    <section class="lesson-info" aria-labelledby="goal-heading">
+      <h3 id="goal-heading">本关目标</h3><p class="prompt" id="prompt"></p><p id="tip"></p>
+      <details id="hint"><summary>查看提示</summary><p id="hint-text"></p></details>
+      <details id="solution" hidden>
+        <summary id="solution-title">查看最优解</summary>
+        <p>从第 0 步开始。按编号依次点棋盘边缘的箭头。</p>
+        <ol class="solution-steps" id="solution-steps"></ol>
+      </details>
+      <p class="key-help" id="key-help"></p>
       <div class="lesson-end" id="lesson-end" hidden><button type="button" id="next-lesson">下一关 →</button></div>
     </section>
   </div>
+  <section class="level-picker" id="level-picker" aria-labelledby="picker-title">
+    <h2 id="picker-title">选择关卡</h2>
+    <div class="chapter-tabs" role="group" aria-label="关卡章节">
+      <button id="lesson-tab" type="button" aria-controls="lesson-list">学习</button>
+      <button id="warmup-tab" type="button" aria-controls="warmup-list">热身</button>
+      <button id="challenge-tab" type="button" aria-controls="challenge-list">挑战</button>
+      <button id="advanced-tab" type="button" aria-controls="advanced-list">进阶</button>
+    </div>
+    <nav class="lesson-list" id="lesson-list" aria-label="学习关卡"></nav>
+    <nav class="lesson-list" id="warmup-list" aria-label="热身关卡" hidden></nav>
+    <nav class="lesson-list" id="challenge-list" aria-label="挑战关卡" hidden></nav>
+    <nav class="lesson-list" id="advanced-list" aria-label="进阶关卡" hidden></nav>
+  </section>
+  <nav class="references" aria-label="游戏资料"><a href="#play-rules">玩法规则</a><a href="#color-chart">色彩关系</a><a href="#operation-manual">操作手册</a></nav>
   <noscript><p>启用 JavaScript 后可以游玩关卡。下方规则图可以直接展开。</p></noscript>
   <details class="rules" id="rules"><summary>查看玩法规则与色彩关系图</summary><div class="charts">
     <section class="asset" id="play-rules">
@@ -464,12 +749,15 @@ function createGame(definition,{recordHistory=true}={}) {
         const gate=level.gates.get(destination);
         if(gate) {
           if(gate.color!==piece.color||(gate.crosses&&gate.horizontal!==(dx!==0))) {
-            emit('blocked-gate',piece,destination);
+            emit('blocked-gate',piece,destination,{required:gate.color,wrongColor:gate.color!==piece.color});
             break;
           }
           if(gate.crosses) {
             const exit=destination+shift;
-            if(occupied.has(exit)) {emit('busy-gate',piece,destination);break;}
+            if(occupied.has(exit)) {
+              emit('busy-gate',piece,destination,{exit:pointOf(exit),occupant:occupied.get(exit).color});
+              break;
+            }
             emit('cross',piece,destination,{from:roomOf(pointOf(cell)),to:roomOf(pointOf(exit))});
             destination=exit;
           } else if(!occupied.has(destination)) emit('pass-gate',piece,destination);
@@ -497,7 +785,10 @@ function createGame(definition,{recordHistory=true}={}) {
         if(portal) {
           const {exit,index}=portal;
           if(!portalUses[index]) {emit('sealed-portal',piece,destination,{portal:index});break;}
-          if(occupied.has(exit)) {emit('busy-portal',piece,destination);break;}
+          if(occupied.has(exit)) {
+            emit('busy-portal',piece,destination,{exit:pointOf(exit),occupant:occupied.get(exit).color});
+            break;
+          }
           cell=exit;
           portalUses[index]--;
           teleported=true;
@@ -508,7 +799,8 @@ function createGame(definition,{recordHistory=true}={}) {
         const outputs=level.splitters.get(destination);
         const ingredients=Object.hasOwn(recipes,piece.color)?recipes[piece.color]:undefined;
         if(outputs&&ingredients) {
-          if(outputs.some(output=>occupied.has(output))) {emit('busy-splitter',piece,destination);break;}
+          const blocked=outputs.flatMap((output,i)=>occupied.has(output)?[{...pointOf(output),slot:i+1,color:occupied.get(output).color}]:[]);
+          if(blocked.length) {emit('busy-splitter',piece,destination,{blocked});break;}
           pieces.delete(piece.id);
           const newPieces=outputs.map((output,index)=>{
             const item={id:outputId(piece.id,index+1),color:ingredients[index],...pointOf(output),status:'moving'};
@@ -671,6 +963,7 @@ const splitter=(cell,first,second)=>({...boardPoint(cell),outputs:[first,second]
 const challenges=[
   {
     id:'challenge-portal-relay',title:'一门两岸',skill:'跨象传送',scope:'full',optimalMoves:18,
+    solution:'A→ 1↓ B← 2↑ B→ B← 2↓ A← 1↑ A← 1↑ 2↓ A← 1↑ A→ 1↑ A→ 1↓',
     prompt:'让黄块先过黄门，再从传送入口绕回上排。五个定色格都要填满。',
     tip:'入 1 通向出 1，落地即停。角标是剩余次数，传送成功后入口会封闭。',
     hint:'从上排的黄色目标往回推，找能让黄块最后向下定色的列。左上蓝块的停点会影响黄块的转向。',
@@ -682,6 +975,7 @@ const challenges=[
   },
   {
     id:'challenge-chromatic-dispatch',title:'合色分流',skill:'调色 · 解色',scope:'full',optimalMoves:20,
+    solution:'A→ B→ 1↑ A← A→ A← B← 1↓ B← 1↓ B← 1↓ B→ 1↓ B→ 1↑ 2↓ A→ A← 2↑',
     prompt:'用红黄合成橙色，过橙门后送上解色板，再把拆出的红、黄分别定色。',
     tip:'橙色在解色板拆成 ① 红、② 黄。两个落点都空才会拆，拆出的色块从下一手开始移动。',
     hint:'先看左下的 ②。黄块落地以后，蓝块的位置会改变它能在哪一行转弯。',
@@ -693,6 +987,7 @@ const challenges=[
   },
   {
     id:'challenge-portal-dispatch',title:'四象接力',skill:'解色 · 传送',scope:'full',optimalMoves:22,
+    solution:'A← B→ 1↑ A→ 1↑ A← 1↓ B→ A→ 1↓ B← 1↑ 2↑ A← B→ B← 2↑ 2↓ A→ B→ B← 2↓',
     prompt:'合出橙色过门。拆色后，红块留在右上，黄块还要从左下传送到右下。',
     tip:'② 是黄块的解色落点。黄块还要进一次传送门，才会停在右下的出 1。',
     hint:'把右列上、下两象的停点一起算。紫块在哪一格等待，会改变黄块传送后的停点。',
@@ -704,6 +999,7 @@ const challenges=[
   },
   {
     id:'challenge-red-purple',title:'红紫双调',skill:'二次调色 · 白色',scope:'full',optimalMoves:19,
+    solution:'A← B← 1↑ A← A← 2↑ A→ 1↓ 2↑ A→ 2↓ A→ A← B→ 1↓ 2↑ A→ B← 2↓',
     prompt:'用左上的两枚红块和一枚蓝块调出红紫，送它过门。右下要用白色撞出浅青。',
     tip:'红＋蓝 → 紫，紫＋红 → 红紫（R²B）。浅青由白＋青碰撞得到。',
     hint:'先算哪枚色块会上调色格。右上的绿块能借红紫定色格形成的挡板调整停点。',
@@ -715,6 +1011,7 @@ const challenges=[
   },
   {
     id:'challenge-three-primary',title:'三原渡口',skill:'三原合色 · 黑色',scope:'full',optimalMoves:20,
+    solution:'A← A← B← 2↓ 1↓ A→ 2↑ B→ 1↓ B← 2↓ 1↑ B→ 1↓ B← 1↑ B← 1↓ 2↑ B→',
     prompt:'配出三原合色，通过竖向色门后传送到右下。右上用黑块吸收紫块。',
     tip:'红＋绿、黄＋紫、蓝＋橙都能生成三原合色（RYB）。先看左上手里有哪些原料。',
     hint:'从左列推下去能过 RYB 门。右下的青块若堵住传送出口，先安排它的停点，再送 RYB 进门。',
@@ -726,6 +1023,7 @@ const challenges=[
   },
   {
     id:'challenge-split-pigments',title:'双色接力',skill:'解色 · 二次调色',scope:'full',optimalMoves:23,
+    solution:'1↑ A← B→ 1↑ A→ 1↓ A← B← 1↑ A→ 1↑ A→ 1↓ 2↑ A← 2↓ A→ 2↑ B← 2↑ B→ 1↑ 2↓',
     prompt:'让绿块过门解色。拆出的黄块参与二次调色，蓝块遇白变浅蓝，再传送去右下定色。',
     tip:'绿拆成 ① 黄、② 蓝。黄橙（RY²）需要红＋黄先合橙，再加入一枚黄。',
     hint:'左下的橙块可以先退出调色格，给 ① 出来的黄块留位置。右下的青块也会经过传送出口。',
@@ -744,19 +1042,21 @@ const advancedPiece=(color,cell,id=color)=>({id,...advancedColor(color,cell)});
 const advancedLevels=[
   {
     id:'advanced-portal-exchange',title:'双向换舱',skill:'双向门 · 三原合色',scope:'full',optimalMoves:26,
-    prompt:'调出三原合色并送去右下。青块要从右下去左下，两枚色块共用一对双向门。',
+    solution:'A← 1↑ A→ 1↑ 1↓ A← A← 1↓ B→ 1↑ 2↑ B← 2↓ A→ B→ 1↑ B← 1↓ B← 2↑ B→ 1↓ 2↓ B← 1↑ B←',
+    prompt:'黑块先吸收紫块再定色。调出三原合色送去右下，青块则要反向传到左下。',
     tip:'同号 ↔ 两端共用 2 次。主料要做成 RYB 才能穿过左边的竖门。',
-    hint:'先看左下传送落点和橙块的路线。让青块落地后尽早离开门格，再让三原合色反向过门。',
+    hint:'先向左推 A 排，让黑块撞上紫块。传送时，青块离开落点后再送三原合色反向过门。',
     takeaway:'双向门的次数要分配给两条路线。过门前也要规划好先到者离开落点的方向。',
     walls:[5,20,21,29,32,61,69,70,72,79].map(advancedPoint),
     gates:[advancedColor('ryb',36)],mixers:[advancedPoint(11)],
     portals:[{entry:advancedPoint(73),exit:advancedPoint(78),bidirectional:true}],
     pieces:[advancedPiece('blue',28),advancedPiece('yellow',2),advancedPiece('red',12),advancedPiece('black',17),
-      advancedPiece('purple',6),advancedPiece('orange',48),advancedPiece('cyan',80)],
+      advancedPiece('purple',14),advancedPiece('orange',48),advancedPiece('cyan',80)],
     targets:[advancedColor('ryb',71),advancedColor('black',25),advancedColor('orange',45),advancedColor('cyan',66)],
   },
   {
     id:'advanced-mixer-batches',title:'一格两炉',skill:'共用调色格 · 二次调色',scope:'full',optimalMoves:29,
+    solution:'B← 1↓ A← 2↑ A→ 1↑ A→ 1↓ A← 1↑ A→ 1↓ A→ 1↑ A← 1↓ 1↑ A← A→ 2↑ A→ 2↓ A→ A← B→ 2↑ A→ B← 2↓',
     prompt:'用同一个调色格做出黄橙和红紫。红紫要过门，右下还要撞出浅青。',
     tip:'黄＋橙 → 黄橙。红＋蓝 → 紫，紫＋红 → 红紫。两批原料都要经过左上角。',
     hint:'先让黄橙离开调色格，给红蓝留位。用它的定色格观察左列的停点变化。',
@@ -769,6 +1069,7 @@ const advancedLevels=[
   },
   {
     id:'advanced-pigment-clearance',title:'拆色清道',skill:'解色 · 黑白碰撞',scope:'full',optimalMoves:32,
+    solution:'A→ B→ 1↑ A→ 1↓ A← B← 1↑ 2↑ B→ 1↓ A← 1↑ A→ 1↓ A← 1↑ A→ 1↑ A→ 1↓ 1↑ 2↑ A← 2↓ A→ 2↑ B← 1↓ 2↑ B→ 2↓',
     prompt:'让绿块过门解色。黄块补进调色格，蓝块撞白变浅蓝，再传送到右下。黑块也有自己的目标。',
     tip:'绿拆成 ① 黄、② 蓝。右下的橙块与左下的调色成品各有用途。',
     hint:'先腾开解色落点。右下的青色目标附近要给浅蓝留出转向空间，也要想好黑块吸收哪枚橙块。',
@@ -802,9 +1103,9 @@ const tones={
   win:[[523,.19,0,'triangle',.08],[659,.20,.11,'sine',.075],[784,.32,.22,'triangle',.055]],
 };
 
-function makeAudio(button,browser) {
+function makeAudio(button,browser,{sound=true,onChange=()=>{}}={}) {
   const Audio=browser.AudioContext??browser.webkitAudioContext;
-  let enabled=Boolean(Audio);
+  let enabled=Boolean(Audio)&&sound;
   let context;
   function update() {
     button.textContent=enabled?'♪ 音效开':'♪ 音效关';
@@ -833,7 +1134,12 @@ function makeAudio(button,browser) {
     }
   }
   button.disabled=!Audio;
-  button.addEventListener('click',()=>{enabled=!enabled;update();if(enabled){wake();play('lock');}});
+  button.addEventListener('click',()=>{
+    enabled=!enabled;
+    onChange(enabled);
+    update();
+    if(enabled){wake();play('lock');}
+  });
   update();
   return {wake,play};
 }
@@ -841,9 +1147,10 @@ function makeAudio(button,browser) {
 function makeEffects({layer,cells,indexOf,create,audio,motion}) {
   const active=new Set();
   let version=0;
+  let fast=false;
   const supportsAnimation=()=>!motion.matches&&typeof layer.animate==='function';
   function animate(node,frames,options) {
-    const animation=node.animate(frames,options);
+    const animation=node.animate(frames,{...options,duration:options.duration*(fast ? .45 : 1)});
     active.add(animation);
     return animation;
   }
@@ -921,6 +1228,7 @@ function makeEffects({layer,cells,indexOf,create,audio,motion}) {
 
   return {
     stop(){version++;for(const animation of active)animation.cancel();active.clear();layer.replaceChildren();},
+    setFast(value){fast=value;},
     get animated(){return supportsAnimation();},
     async play(events,before,render) {
       if(!supportsAnimation()) {showFeedback(events);return;}
@@ -928,33 +1236,53 @@ function makeEffects({layer,cells,indexOf,create,audio,motion}) {
       const positions=new Map(before.pieces.map(piece=>[piece.id,{...piece}]));
       const portalUses=[...before.portalUses];
       const renderFrame=()=>render(positions.values(),portalUses);
-      const related=[];
+      const related=new Map();
+      const steps=[];
+      const plain=step=>step.event.type==='move'&&step.feedback.length===0;
       for(const event of events) {
-        related.push(event);
-        if(event.type!=='move'&&event.type!=='split')continue;
-        const start=positions.get(event.id);
-        const feedback=related.splice(0);
-        if(start&&event.type==='move') {
-          positions.delete(start.id);renderFrame();
-          const teleport=feedback.find(item=>item.type==='teleport');
-          await glide(start,teleport?.at??event.at);
-          if(run!==version)return;
-          if(teleport)portalUses[teleport.portal]=teleport.remaining;
-          const merge=feedback.find(item=>item.type==='mix'||item.type==='impact');
-          if(merge)positions.delete(merge.consumed);
-          const status=feedback.some(item=>item.type==='lock')?'locked':feedback.some(item=>item.type==='store')&&!merge?'stored':'moving';
-          positions.set(event.id,{id:event.id,color:event.color,...event.at,status});
-        } else if(event.type==='split') {
-          if(start) {
-            positions.delete(start.id);renderFrame();
-            await glide(start,event.at);
-            if(run!==version)return;
+        if(event.type==='move'||event.type==='split') {
+          steps.push({event,feedback:related.get(event.id)??[]});
+          related.delete(event.id);
+        } else {
+          if(!related.has(event.id))related.set(event.id,[]);
+          related.get(event.id).push(event);
+        }
+      }
+      for(let index=0;index<steps.length;) {
+        const first=steps[index++];
+        const group=[first];
+        // Ordinary slides on different lanes cannot affect each other's stop.
+        // Keep every mechanism and each earlier slide on the same lane in order.
+        if(plain(first)) {
+          const lane=first.event.from.x===first.event.at.x?'x':'y';
+          const used=new Set([first.event.from[lane]]);
+          while(index<steps.length&&plain(steps[index])&&!used.has(steps[index].event.from[lane])) {
+            used.add(steps[index].event.from[lane]);
+            group.push(steps[index++]);
           }
-          positions.delete(event.id);
-          for(const piece of event.outputs)positions.set(piece.id,piece);
+        }
+        const starts=group.map(({event})=>positions.get(event.id));
+        for(const {event} of group)positions.delete(event.id);
+        renderFrame();
+        await Promise.all(group.map(({event,feedback},i)=>{
+          const teleport=feedback.find(item=>item.type==='teleport');
+          return starts[i]&&glide(starts[i],teleport?.at??event.at);
+        }));
+        if(run!==version)return;
+        for(const {event,feedback} of group) {
+          if(event.type==='split') {
+            for(const piece of event.outputs)positions.set(piece.id,piece);
+          } else {
+            const teleport=feedback.find(item=>item.type==='teleport');
+            if(teleport)portalUses[teleport.portal]=teleport.remaining;
+            const merge=feedback.find(item=>item.type==='mix'||item.type==='impact');
+            if(merge)positions.delete(merge.consumed);
+            const status=feedback.some(item=>item.type==='lock')?'locked':feedback.some(item=>item.type==='store')&&!merge?'stored':'moving';
+            positions.set(event.id,{id:event.id,color:event.color,...event.at,status});
+          }
+          showFeedback(event.type==='split'?[...feedback,event]:feedback);
         }
         renderFrame();
-        showFeedback(feedback);
       }
     },
   };
@@ -966,20 +1294,66 @@ const controls=[['A','left',1,'A ←'],['A','right',4,'A →'],['B','left',1,'B 
 const levels=[...lessons,...warmups,...challenges,...advancedLevels];
 const challengeStart=lessons.length+warmups.length;
 const advancedStart=challengeStart+challenges.length;
+const chapters=[
+  {id:'lesson',name:'学习',start:0},
+  {id:'warmup',name:'热身',start:lessons.length},
+  {id:'challenge',name:'挑战',start:challengeStart},
+  {id:'advanced',name:'进阶',start:advancedStart},
+];
+const chapterOf=index=>chapters[index>=advancedStart?3:index>=challengeStart?2:index>=lessons.length?1:0];
 const labels={left:'左',right:'右',up:'上',down:'下'};
-const complete=new Set();
+const storageKey='four-symbols.save.v1';
+function readSave() {
+  try {return JSON.parse(window.localStorage.getItem(storageKey))??{};}
+  catch {return {};}
+}
+const saved=readSave();
+const best=new Map(levels.flatMap(({id})=>{
+  const steps=saved.best?.[id];
+  return Number.isSafeInteger(steps)&&steps>0?[[id,steps]]:[];
+}));
+const settings={sound:saved.sound!==false,fast:saved.fast===true};
 const cells=new Map();
 const arrows=[];
 const menu=[];
+const blockedCells=new Set();
+const queue=[];
+const queueLimit=3;
 let lessonIndex=0;
 let lesson=levels[lessonIndex];
 let game=createGame(lesson);
+let moves=[];
 let axis='A';
 let feedback='';
-let pending;
 let playing=false;
 let turnId=0;
 let gesture;
+let queueFull=false;
+
+function levelLayout({pieces,walls,gates,targets,mixers,portals,splitters}) {
+  return JSON.stringify([pieces,walls,gates,targets,mixers,portals,splitters]);
+}
+
+function saveProgress() {
+  try {
+    window.localStorage.setItem(storageKey,JSON.stringify({
+      level:lesson.id,layout:levelLayout(lesson),moves,best:Object.fromEntries(best),...settings,
+    }));
+  } catch { /* Play remains available if device storage is blocked or full. */ }
+}
+
+function restoreMoves(save) {
+  if(save?.layout!==levelLayout(lesson)||!Array.isArray(save.moves))return false;
+  for(const move of save.moves) {
+    if(!Array.isArray(move)||move.length!==2||!arrows.some(({band,direction,button})=>!button.hidden&&band===move[0]&&direction===move[1])||!game.move(...move).changed) {
+      game.restart();
+      return false;
+    }
+  }
+  moves=save.moves.slice();
+  axis=moves.at(-1)?.[0]??'A';
+  return true;
+}
 
 function make(tag,text) {
   const el=document.createElement(tag);
@@ -988,10 +1362,27 @@ function make(tag,text) {
 }
 const cellIndex=(x,y)=>y*boardSize+x;
 const name=color=>palette[color].name;
-const audio=makeAudio(ui('sound'),window);
+const audio=makeAudio(ui('sound'),window,{sound:settings.sound,onChange:enabled=>{
+  settings.sound=enabled;
+  saveProgress();
+}});
 const effects=makeEffects({layer:ui('effect-layer'),cells,indexOf:cellIndex,create:make,audio,motion:window.matchMedia('(prefers-reduced-motion: reduce)')});
 const isSingle=()=>lesson.scope==='single';
 const isFull=()=>lesson.scope==='full';
+
+function updateSpeed() {
+  effects.setFast(settings.fast);
+  ui('speed').textContent=settings.fast?'动画：快速':'动画：标准';
+  ui('speed').setAttribute('aria-pressed',String(settings.fast));
+}
+
+function showChapter(id) {
+  for(const chapter of chapters) {
+    const selected=chapter.id===id;
+    ui(`${chapter.id}-tab`).setAttribute('aria-pressed',String(selected));
+    ui(`${chapter.id}-list`).hidden=!selected;
+  }
+}
 
 function layoutBoard() {
   const width=isSingle()?4:9, height=isFull()?9:4;
@@ -1011,10 +1402,14 @@ function layoutBoard() {
     button.style.gridRow=horizontal?(band==='A'?2:3):direction==='up'?1:isFull()?4:3;
     if(isSingle()&&horizontal&&direction==='right')button.style.gridColumn=3;
   }
-  ui('key-help').textContent=isSingle()?'方向键或棋盘滑动 · Z 撤销 · R 重开':`${isFull()?'A／B 选上排／下排':'A 选上排'}，1／2 选左列／右列 · 也可点棋盘边缘箭头`;
+  const keyboard=make('span',isSingle()?'方向键推动 · Z 撤销 · R 重开':`${isFull()?'A／B 选上排／下排':'A 选上排'}，1／2 选左列／右列，再按方向键。`);
+  keyboard.className='keyboard-help';
+  const touch=make('span',isSingle()?'点边缘箭头，或在棋盘上滑动。':'点棋盘边缘箭头，推动对应的行或列。');
+  touch.className='touch-help';
+  ui('key-help').replaceChildren(keyboard,touch);
 }
 
-function drawBoard(visiblePieces,portalUses=game.state.portalUses) {
+function drawBoard(visiblePieces,portalUses=game.state.portalUses,markBlocks=true) {
   const walls=new Set((lesson.walls??[]).map(({x,y})=>cellIndex(x,y)));
   const gates=new Map((lesson.gates??[]).map(({x,y,color})=>[cellIndex(x,y),color]));
   const targets=new Map(lesson.targets.map(({x,y,color})=>[cellIndex(x,y),color]));
@@ -1042,9 +1437,11 @@ function drawBoard(visiblePieces,portalUses=game.state.portalUses) {
     const rowSelected=y!==4&&axis===(y<4?'A':'B');
     const columnSelected=x!==4&&axis===(x<4?'1':'2');
     if(!isSingle()&&(rowSelected||columnSelected))cell.classList.add('selected');
+    if(markBlocks&&blockedCells.has(i))cell.classList.add('blocked-cell');
     if(wall)cell.classList.add('wall');
     if(gate) {
       cell.classList.add('gate');paintColor(cell,gate);
+      cell.dataset.color=gate;
       cell.title=`${name(gate)}门`;
       const symbol=palette[gate].symbol;
       if(symbol.length===3) {
@@ -1099,23 +1496,65 @@ function draw() {
   const pieces=game.state.pieces.map(({color,x,y,status})=>`${name(color)}块在第${y+1}行第${x+1}列${status==='locked'?'，已定色':status==='stored'?'，已暂存':''}`);
   ui('board').setAttribute('aria-label',`${isSingle()?'单象棋盘':`${isFull()?'四象':'双象'}棋盘，当前选中 ${axis}`}。${[...pieces,...portals].join('。')}`);
   ui('game-progress').textContent=`已定色 ${filled}/${total} · ${game.state.moves} 步`;
+  ui('board-progress').max=total;
+  ui('board-progress').value=filled;
   ui('undo').disabled=!game.canUndo;
   ui('lesson-end').hidden=!game.won;
   ui('feedback').textContent=feedback;
+  const record=best.get(lesson.id);
+  ui('best-result').textContent=record?`最佳 ${record} 步`:'';
   for(const {button,band,direction} of arrows) {
     button.disabled=game.won;
+    button.classList.toggle('active',!isSingle()&&axis===band);
     button.classList.toggle('guide',lessonIndex===0&&game.state.moves===0&&band==='A'&&direction==='right');
   }
   menu.forEach((button,i)=>{
     button.setAttribute('aria-current',i===lessonIndex?'step':'false');
-    button.querySelector('.check').hidden=!complete.has(i);
+    const steps=best.get(levels[i].id);
+    button.querySelector('.check').hidden=!steps;
+    button.querySelector('.record').textContent=steps?`最佳 ${steps} 步`:'';
   });
+  drawQueue();
 }
 
-function describe(events) {
+function drawQueue() {
+  for(const {button,band,direction} of arrows) {
+    button.classList.toggle('queued',queue.some(([a,d])=>a===band&&d===direction));
+  }
+  const names=queue.map(([band,direction])=>arrows.find(arrow=>arrow.band===band&&arrow.direction===direction).button.textContent);
+  ui('queue-info').textContent=names.length?`待执行：${names.join('、')}${queueFull?'（已满）':''}`:'';
+}
+
+function noteBlock(event) {
+  const mark=({x,y})=>blockedCells.add(cellIndex(x,y));
+  const color=name(event.color);
+  switch(event.type) {
+    case 'busy-gate':
+      mark(event.exit);
+      return `${color}块过门受阻，色门出口被${name(event.occupant)}块占用`;
+    case 'busy-portal':
+      mark(event.exit);
+      return `${color}块传送受阻，传送出口被${name(event.occupant)}块占用`;
+    case 'busy-splitter':
+      for(const point of event.blocked)mark(point);
+      return `${color}块暂时无法解色，${event.blocked.map(({slot,color})=>`落点 ${slot===1?'①':'②'} 有${name(color)}块`).join('，')}`;
+    case 'blocked-gate':
+      mark(event.at);
+      return event.wrongColor?`${color}块被${name(event.required)}门挡住`:`${color}块需沿色门通道方向进入`;
+    case 'sealed-portal':
+      mark(event.at);
+      return `${color}块无法传送，入口 ${event.portal+1} 已封闭`;
+  }
+}
+
+function describe(events,changed) {
   const lines=[];
+  const blockers=[];
+  const gateStops=[];
   for(const event of events) {
     const color=name(event.color);
+    const blocked=noteBlock(event);
+    if(blocked)(event.type==='blocked-gate'?gateStops:blockers).push(blocked);
     if(event.type==='lock')lines.push(`${color}块已定色`);
     if(event.type==='cross')lines.push(`${color}块从 ${event.from} 穿到 ${event.to}`);
     if(event.type==='store')lines.push(`调色格暂存${color}色`);
@@ -1126,52 +1565,77 @@ function describe(events) {
     if(event.type==='split')lines.push(`${color} → ① ${name(event.outputs[0].color)}、② ${name(event.outputs[1].color)}`);
     if(event.type==='mix'||event.type==='impact')lines.push(`${event.inputs.map(name).join('＋')} → ${color}`);
   }
-  return lines.length?`${lines.join('。')}。`:'这一手完成了。看看两象的停点。';
+  const messages=[...new Set([...lines,...blockers,...gateStops])];
+  return messages.length?`${messages.join('。')}。`:changed?'这一手完成了。看看停点。':'这一步没有移动，可以换个方向。';
 }
 
 function cancelTurn() {
-  turnId++;pending=undefined;playing=false;effects.stop();
+  turnId++;queue.length=0;queueFull=false;playing=false;blockedCells.clear();effects.stop();
 }
 
 async function push(band,direction) {
   audio.wake();
-  if(playing){pending=[band,direction];return;}
   if(game.won)return;
+  if(playing) {
+    if(queue.length<queueLimit)queue.push([band,direction]);
+    else queueFull=true;
+    drawQueue();
+    return;
+  }
+  ui('resume-note').hidden=true;
   axis=band;
   const before=game.state;
   const turn=game.move(band,direction);
-  const blocked=turn.events.find(event=>['busy-gate','busy-portal','busy-splitter','blocked-gate','sealed-portal'].includes(event.type));
-  const warnings={'busy-gate':'门口被占住了。先给对面腾位。','busy-portal':'传送出口被占住了。','busy-splitter':'解色需要两个输出格都空着。','blocked-gate':'门只放行匹配的颜色。','sealed-portal':'传送入口已封闭。'};
-  feedback=turn.changed?describe(turn.events):warnings[blocked?.type]??'这一步没有移动，可以换个方向。';
-  if(!turn.changed){audio.play('bump');draw();return;}
-  const id=++turnId;
-  playing=true;ui('undo').disabled=false;
-  audio.play('slide');
-  const animation=effects.play(turn.events,before,drawBoard);
-  if(effects.animated)await animation;
-  if(id!==turnId)return;
-  playing=false;
-  if(turn.won)complete.add(lessonIndex);
-  if(turn.won)feedback+=`通关！${lesson.takeaway}`;
+  blockedCells.clear();
+  feedback=describe(turn.events,turn.changed);
+  if(turn.changed) {
+    moves.push([band,direction]);
+    if(turn.won)best.set(lesson.id,Math.min(game.state.moves,best.get(lesson.id)??Infinity));
+    saveProgress();
+    const id=++turnId;
+    playing=true;ui('undo').disabled=false;
+    audio.play('slide');
+    const animation=effects.play(turn.events,before,(pieces,uses)=>drawBoard(pieces,uses,false));
+    if(effects.animated)await animation;
+    if(id!==turnId)return;
+    playing=false;
+  } else audio.play('bump');
+  if(turn.won) {
+    queue.length=0;
+    feedback+=`通关！${lesson.takeaway}`;
+  }
+  const next=queue.shift();
+  queueFull=false;
   draw();
-  const next=pending;
-  pending=undefined;
   if(turn.won){audio.play('win');ui('next-lesson').focus();}
   else if(next)push(...next);
 }
 
-function openLesson(index,focus=false) {
+function openLesson(index,focus=false,restore) {
   cancelTurn();gesture=undefined;
-  lessonIndex=index;lesson=levels[index];game=createGame(lesson);axis='A';feedback='';
+  lessonIndex=index;lesson=levels[index];game=createGame(lesson);moves=[];axis='A';feedback='';
   layoutBoard();
+  const resumed=restoreMoves(restore)&&moves.length>0;
+  ui('resume-note').hidden=!resumed;
+  ui('resume-note').textContent=resumed?`已继续上次棋局 · 第 ${moves.length} 步`:'';
+  const chapter=chapterOf(index);
+  showChapter(chapter.id);
+  const number=index-chapter.start+1;
+  ui('level-chapter').textContent=`${chapter.name} ${number}${lesson.optimalMoves?` · 最短 ${lesson.optimalMoves} 步`:''}`;
   ui('lesson-title').textContent=lesson.title;
   ui('prompt').textContent=lesson.prompt;
   ui('tip').textContent=lesson.tip;
   ui('hint').open=false;
   ui('hint-text').textContent=lesson.hint;
+  ui('solution').open=false;
+  ui('solution').hidden=!lesson.solution;
+  ui('solution-title').textContent=lesson.solution?`查看最优解（${lesson.optimalMoves} 步）`:'查看最优解';
+  const steps=lesson.solution?.split(' ')??[];
+  ui('solution-steps').replaceChildren(...steps.map(step=>make('li',step)));
   const nextChapter={ [lessons.length]:'热身',[challengeStart]:'挑战',[advancedStart]:'进阶' }[index+1];
   ui('next-lesson').textContent=nextChapter?`开始${nextChapter} →`:index+1<levels.length?'下一关 →':'返回进阶 1';
   draw();
+  if(focus||restore)saveProgress();
   if(focus)ui('lesson-title').focus();
 }
 
@@ -1181,20 +1645,31 @@ for(const [band,direction,column,text] of controls) {
   button.setAttribute('aria-label',`${band}${band==='A'||band==='B'?'行':'列'}向${labels[direction]}推`);
   button.addEventListener('click',()=>push(band,direction));ui('board-shell').append(button);arrows.push({button,band,direction,column,text});
 }
+for(const {id} of chapters)ui(`${id}-tab`).addEventListener('click',()=>showChapter(id));
 for(const [index,entry] of levels.entries()) {
-  const [chapter,start]=index>=advancedStart?['advanced',advancedStart]:index>=challengeStart?['challenge',challengeStart]:index>=lessons.length?['warmup',lessons.length]:['lesson',0];
-  const number=index-start+1;
+  const chapter=chapterOf(index);
+  const number=index-chapter.start+1;
   const button=make('button',`${number}. ${entry.title} `);
   button.type='button';
   const checked=make('span','✓');checked.className='check';
-  button.append(checked,make('small',entry.optimalMoves?`${entry.skill} · 最短 ${entry.optimalMoves} 步`:entry.skill));
-  button.addEventListener('click',()=>{if(index!==lessonIndex)openLesson(index,true);});
-  ui(`${chapter}-list`).append(button);menu.push(button);
+  const record=make('small');record.className='record';
+  button.append(checked,make('small',entry.optimalMoves?`${entry.skill} · 最短 ${entry.optimalMoves} 步`:entry.skill),record);
+  button.addEventListener('click',()=>{
+    if(index!==lessonIndex)openLesson(index,true);
+    else ui('lesson-title').focus();
+  });
+  ui(`${chapter.id}-list`).append(button);menu.push(button);
 }
-ui('undo').addEventListener('click',()=>{if(game.undo()){cancelTurn();feedback='已撤销上一手。';draw();}});
-ui('restart').addEventListener('click',()=>{cancelTurn();game.restart();feedback='已重开本关。';draw();});
+ui('speed').addEventListener('click',()=>{settings.fast=!settings.fast;updateSpeed();saveProgress();});
+ui('undo').addEventListener('click',()=>{
+  if(!game.undo())return;
+  cancelTurn();moves.pop();ui('resume-note').hidden=true;feedback='已撤销上一手。';saveProgress();draw();
+});
+ui('restart').addEventListener('click',()=>{
+  cancelTurn();game.restart();moves=[];ui('resume-note').hidden=true;feedback='已重开本关。';saveProgress();draw();
+});
 ui('next-lesson').addEventListener('click',()=>openLesson(lessonIndex+1<levels.length?lessonIndex+1:advancedStart,true));
-for(const link of document.querySelectorAll('.top nav a'))link.addEventListener('click',()=>{ui(link.hash==='#operation-manual'?'manual':'rules').open=true;});
+for(const link of document.querySelectorAll('.references a'))link.addEventListener('click',()=>{ui(link.hash==='#operation-manual'?'manual':'rules').open=true;});
 ui('board').addEventListener('pointerdown',event=>{
   if(!isSingle()||event.button!==0)return;
   gesture={x:event.clientX,y:event.clientY,id:event.pointerId};
@@ -1221,11 +1696,13 @@ window.addEventListener('keydown',event=>{
   if(event.repeat)return;
   if(isSingle()){push(['left','right'].includes(direction)?'A':'1',direction);return;}
   if(('AB'.includes(axis))!==(['left','right'].includes(direction))) {
+    if(playing)return;
     feedback=['left','right'].includes(direction)?'先按 A 或 B 选一行。':'先按 1 或 2 选一列。';draw();return;
   }
   push(axis,direction);
 });
-openLesson(0);
+updateSpeed();
+openLesson(Math.max(0,levels.findIndex(level=>level.id===saved.level)),false,saved.level?saved:undefined);
 
 }
 </script>
